@@ -31,6 +31,14 @@ def validate(line: str) -> None:
         raise ValueError("line has leading or trailing whitespace")
     if len(line) >= 2 and line[0] == line[-1] and line[0] in "\"'":
         raise ValueError("line must not be wrapped in quotation marks")
+    if not line.isascii() or any(ord(ch) < 32 or ord(ch) == 127 for ch in line):
+        raise ValueError("line must be printable ASCII")
+    if "\t" in line or "  " in line:
+        raise ValueError("line must use single spaces only")
+    if not (line.startswith("I ") or line.startswith("I'm ")):
+        raise ValueError("line must speak in the elevator's first person")
+    if line[-1] not in ".!?":
+        raise ValueError("line must end with sentence punctuation")
 
 
 def output_path() -> Path:
@@ -58,6 +66,8 @@ def write_entry(line: str) -> Path:
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(line + "\n")
+            handle.flush()
+            os.fsync(handle.fileno())
         os.replace(tmp_name, target)
     except BaseException:
         try:
