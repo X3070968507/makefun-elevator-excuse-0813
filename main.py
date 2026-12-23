@@ -13,7 +13,8 @@ from pathlib import Path
 
 LINE = (
     "I stopped between 5 and 6 because the twins from 5 press every "
-    "button as a joke, and I wanted them to sit with their choices."
+    "button every morning as a joke, and today they can sit with "
+    "their choices."
 )
 MAX_CHARS = 160
 
